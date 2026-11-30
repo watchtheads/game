@@ -24,5 +24,5 @@ func _input(event):
 		Engine.time_scale = 1.0
 		var tree = get_tree()
 		ok.play("manimdead")
-		await tree.create_timer(0.6).timeout
-		get_tree().reload_current_scene()
+		await get_tree().create_timer(0.6).timeout
+		tree.change_scene_to_file("res://scenes/game.tscn")
