@@ -1,6 +1,43 @@
 [gd_scene format=3 uid="uid://cmcbjd5n56gt3"]
 
 [ext_resource type="Script" uid="uid://dmxqphmf8lr6r" path="res://scripts/killzone.gd" id="1_xlapc"]
+[ext_resource type="AudioStream" uid="uid://bo8bl61oxuit1" path="res://assets/sounds/death.mp3" id="2_kl8fp"]
+
+[sub_resource type="Animation" id="Animation_kl8fp"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_j2mit"]
+resource_name = "manimdead"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Death:playing")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_mw1oh"]
+_data = {
+&"RESET": SubResource("Animation_kl8fp"),
+&"manimdead": SubResource("Animation_j2mit")
+}
 
 [node name="KILLZONE" type="Area2D" unique_id=254485639]
 collision_mask = 2
@@ -9,6 +46,13 @@ script = ExtResource("1_xlapc")
 [node name="Timer" type="Timer" parent="." unique_id=1319339928]
 wait_time = 0.6
 one_shot = true
+
+[node name="Death" type="AudioStreamPlayer2D" parent="." unique_id=601786700]
+stream = ExtResource("2_kl8fp")
+bus = &"Death"
+
+[node name="ok" type="AnimationPlayer" parent="." unique_id=943974718]
+libraries/ = SubResource("AnimationLibrary_mw1oh")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
