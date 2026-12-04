@@ -4,9 +4,6 @@ extends Area2D
 @onready var ok: AnimationPlayer = $ok
 
 
-
-
-
 func _on_body_entered(body):
 	print("haha noob u daead")
 	Engine.time_scale = 0.5
@@ -22,6 +19,7 @@ func _on_timer_timeout() -> void:
 func _input(event):
 	if event.is_action_pressed("restart"):
 		Engine.time_scale = 1.0
+		Global.man_im_dead.emit()
 		var tree = get_tree()
 		ok.play("manimdead")
 		await get_tree().create_timer(0.6).timeout

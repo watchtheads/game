@@ -9,7 +9,21 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
 
-func _physics_process(delta: float) -> void:
+
+#unc _physics_process(delta:float) -> void:
+#if global.frozen:
+
+
+	#return
+	
+func _ready():
+	Global.man_im_dead.connect(freeze_player)
+
+func freeze_player():
+	set_physics_process(false)
+	
+	
+func _physics_process(delta:float) -> void:
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -17,8 +31,7 @@ func _physics_process(delta: float) -> void:
 	# Handle jump.
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
-
-	
+		
 	
 	
 	# get the input direction: 1 0 -1

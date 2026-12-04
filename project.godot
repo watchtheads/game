@@ -21,6 +21,7 @@ buses/default_bus_layout="uid://n6uqk1vc1sr1"
 
 [autoload]
 
+Global="*uid://y27m5mugrv6w"
 Music="*uid://c0pt7xhxgs0jk"
 
 [display]
