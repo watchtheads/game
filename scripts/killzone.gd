@@ -5,10 +5,13 @@ extends Area2D
 
 
 func _on_body_entered(body):
-	print("haha noob u daead")
-	Engine.time_scale = 0.5
-	body.get_node("CollisionShape2D").queue_free()
-	timer.start()
+	Engine.time_scale = 1.0
+	Global.man_im_dead.emit()
+	var tree = get_tree()
+	ok.play("manimdead")
+	await get_tree().create_timer(0.6).timeout
+	tree.change_scene_to_file("res://scenes/game.tscn")
+
 
 func _on_timer_timeout() -> void:
 	Engine.time_scale = 1.0
