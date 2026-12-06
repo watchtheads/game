@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b28v23px1ma76"]
+
+[ext_resource type="Texture2D" uid="uid://cufysne7rry6u" path="res://assets/sprites/flag.png" id="1_76ss4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdl5q"]
+size = Vector2(12.55, 16.75)
+
+[node name="Node2D" type="Node2D" unique_id=167323141]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1036679269]
+position = Vector2(-9.536743e-07, 1.9073486e-06)
+scale = Vector2(0.018112263, 0.021428585)
+texture = ExtResource("1_76ss4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=22881814]
+visible = false
+shape = SubResource("RectangleShape2D_jdl5q")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1232093109]
+position = Vector2(nan, nan)
+build_mode = 1
